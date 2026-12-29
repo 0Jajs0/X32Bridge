@@ -44,8 +44,9 @@ flowchart LR
   platform or installed driver; avoid vendoring until necessity and licensing
   are established.
 
-These directories describe intended boundaries. This documentation milestone
-does not add source files or empty-directory placeholders.
+These directories describe intended boundaries. The repository tracks the
+empty directories with `.gitkeep` markers only; no application source files
+have been added.
 
 ## Threads and ownership
 
