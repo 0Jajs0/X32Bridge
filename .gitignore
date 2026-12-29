@@ -1,0 +1,46 @@
+# Build output
+/build/
+/cmake-build-*/
+/out/
+/Debug/
+/Release/
+/x64/
+/Win32/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+Makefile
+*.sln
+*.suo
+*.user
+*.vcxproj*
+*.pdb
+*.ilk
+*.obj
+*.o
+*.a
+*.lib
+*.dll
+*.exe
+*.app
+
+# IDE and editor state
+.vs/
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Qt-generated files
+moc_*.cpp
+ui_*.h
+qrc_*.cpp
+
+# Local configuration and logs
+*.log
+*.local
+.env
+.env.*
+!.env.example
