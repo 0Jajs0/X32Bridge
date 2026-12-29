@@ -2,9 +2,11 @@
 
 ## Current milestone
 
-**Project preparation and documentation complete; application implementation
-has not started.** No Windows source code, Android source code, hardware
-validation, latency measurements, or stability measurements exist yet.
+**Project preparation is complete and the first portable core implementation
+phase has started.** The ring buffer, protocol codec, UDP sender, network
+worker, and unavailable-ASIO abstraction exist and compile locally. No native
+Windows ASIO capture, GUI, hardware validation, latency measurement, or Android
+source code exists yet.
 
 ## Completed
 
@@ -18,8 +20,10 @@ validation, latency measurements, or stability measurements exist yet.
   restart behavior.
 - Documented the future Android receiver requirements, Windows build planning,
   hardware test plan, and future-agent instructions.
-- Added repository hygiene configuration and a documentation-only CMake
-  project declaration.
+- Added repository hygiene configuration and the initial CMake project targets.
+- Implemented and unit-tested the portable SPSC ring and protocol codec.
+- Implemented a separate network worker and cross-platform UDP sender.
+- Added a CMake application target and explicit unavailable-ASIO capture state.
 
 ## Confirmed versus unverified
 

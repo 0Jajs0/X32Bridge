@@ -44,9 +44,10 @@ flowchart LR
   platform or installed driver; avoid vendoring until necessity and licensing
   are established.
 
-These directories describe intended boundaries. The repository tracks the
-empty directories with `.gitkeep` markers only; no application source files
-have been added.
+These directories describe the component boundaries. Non-empty component
+directories contain their initial implementation or public interfaces;
+directories that remain reserved may use `.gitkeep` until their first source
+is added.
 
 ## Threads and ownership
 

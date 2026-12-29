@@ -40,11 +40,11 @@ change console routing until its existing use has been checked. See
 
 ## Status
 
-This is the documentation and project-preparation milestone. Neither X32
-Bridge nor X32 Monitor has been implemented. No latency, stability, channel
-mapping, or hardware compatibility claims have been measured. The next
-milestone is physical X32/X-USB routing and ASIO channel verification before
-application implementation.
+The portable protocol, lock-free ring-buffer, network sender, and network-worker
+foundations are implemented and unit-tested. The X-USB ASIO backend is not yet
+connected, so no hardware capture or latency claim is made. X32 Monitor is not
+implemented. The next milestone is physical X32/X-USB routing and ASIO channel
+verification before enabling hardware capture.
 
 ## Documentation
 

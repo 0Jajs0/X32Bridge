@@ -53,9 +53,11 @@ Before implementation, establish and document a tested toolchain baseline:
 - Do not add packages without checking their source, license, version, and
   platform support.
 
-`CMakeLists.txt` is intentionally only a project declaration during this
-documentation milestone. It has no application targets or selected CMake
-minimum; it is not yet a claim that the application can be built.
+The current CMake baseline has a minimum CMake version of 3.20 and defines
+`x32bridge_core`, `x32bridge`, and optional unit-test targets. It has been
+configured and built in the development environment with GCC 13.3.0, but that
+does not verify the Windows toolchain or ASIO hardware. Qt and a native ASIO
+implementation are not yet dependency targets.
 
 ## Future build flow
 
@@ -69,9 +71,17 @@ Once a tested toolchain baseline and application targets are added:
 5. On hardware, verify ASIO enumeration, source mapping, capture, and
    transmission using `TEST_PLAN.md`.
 
-Exact configure/build commands should be added here when the project chooses
-and verifies its CMake and generator versions; do not publish commands that
-imply an untested dependency baseline.
+The current portable configure/build form is:
+
+```powershell
+cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure
+```
+
+Treat this as a Windows build proposal until the selected Visual Studio/CMake
+versions are verified. Add the Qt and ASIO toolchain requirements here before
+documenting a hardware-enabled build.
 
 ## Repository hygiene
 
