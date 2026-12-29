@@ -12,6 +12,10 @@ All notable project milestones are recorded here.
 - Recorded the supplied X32 Card Outs screenshot and user clarification:
   Out 1-8 is set to `Aux out 1-6/Mon`; exact card/ASIO channel mapping remains
   unverified.
+- Clarified the user workflow: choose an ASIO stereo pair, start streaming,
+  and stop before changing the pair; no SOLO detection or X32 channel selector.
+- Clarified that ASIO pair selection is independent of X32 channel selection
+  and does not assume adjacent input indices are stereo.
 
 - Established the initial X32 Bridge specification, architecture, routing
   verification procedure, UDP protocol proposal, Windows build notes, test

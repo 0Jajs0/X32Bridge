@@ -8,11 +8,13 @@ local network to one Android tablet. The future Android receiver is a separate
 application named **X32 Monitor**. The intended listener uses headphones
 connected to the tablet while continuing to control the X32 in Mixing Station.
 
-The console remains responsible for choosing the monitor signal. When the
-operator presses SOLO in Mixing Station, the console's existing solo and
-monitor configuration changes Monitor L/R; X32 Bridge captures and forwards
-that signal. Selecting another channel must make the tablet follow without
-interaction with X32 Bridge.
+The console remains responsible for producing the audio signals sent to the
+X-USB card. In X32 Bridge, the user chooses which available ASIO input pair to
+capture. The user starts playback after choosing the pair. To change the pair,
+the user must stop playback, select another pair, and start playback again.
+X32 Bridge does not detect SOLO or select X32 channels; the user may use
+Mixing Station independently to change what the console sends on the selected
+pair.
 
 ## Confirmed operating setup
 
@@ -28,20 +30,23 @@ been tested as part of this project.
 
 ## Functional requirements
 
-1. Open the Behringer X-USB ASIO device and capture a verified stereo input
-   pair carrying the X32 Monitor L/R signal.
+1. Enumerate the available Behringer X-USB ASIO inputs and let the user select
+   a stereo input pair to capture.
 2. Send the captured signal over the local network to one configured Android
    receiver.
-3. Follow changes to the X32 Monitor L/R signal automatically, including
-   channel SOLO changes made using Mixing Station.
-4. Provide no channel-selection control. Do not control or reconfigure the
-   console and do not interfere with Mixing Station.
-5. Keep audio capture and transmission independent of GUI responsiveness.
-6. Expose enough operational state to identify device, stream, and failure
-   conditions without logging from the real-time callback.
-7. Allow the receiver to identify loss, reordering, duplication, interruption,
+3. Require the stream to be stopped before changing the selected input pair.
+   Reject or disable pair changes while streaming; do not switch channels
+   underneath an active ASIO stream.
+4. Start and stop capture/transmission explicitly. Starting uses the currently
+   selected pair.
+5. Provide no X32 channel-selection or SOLO-detection control. Do not control
+   or reconfigure the console and do not interfere with Mixing Station.
+6. Keep audio capture and transmission independent of GUI responsiveness.
+7. Expose enough operational state to identify device, selected pair, stream,
+   and failure conditions without logging from the real-time callback.
+8. Allow the receiver to identify loss, reordering, duplication, interruption,
    and sender restart, and to produce continuous playback using a jitter buffer.
-8. Support a single Android receiver in the MVP; the receiver plays stereo
+9. Support a single Android receiver in the MVP; the receiver plays stereo
    audio through tablet audio output, including wired or supported wireless
    headphones.
 
@@ -83,7 +88,8 @@ The uncompressed payload rate at 48 kHz, 2 channels, and 24 bits per sample is
 ### Included
 
 - Windows sender application using X-USB ASIO capture.
-- Capture of the verified Monitor L/R card channels.
+- User-selected stereo pair from the enumerated X-USB ASIO inputs.
+- Explicit start/stop controls; require stopping before changing the pair.
 - One configured Android receiver over local unicast UDP.
 - Continuous stream packetization, sequence/timestamp tracking, diagnostics,
   and recovery behavior.
@@ -96,7 +102,7 @@ The uncompressed payload rate at 48 kHz, 2 channels, and 24 bits per sample is
 - Android application implementation in this milestone or Windows MVP.
 - Multiple tablets, multicast, relay/server infrastructure, or internet
   streaming.
-- Channel selection or console control in X32 Bridge.
+- X32 channel selection, SOLO detection, or console control in X32 Bridge.
 - Changing console routing automatically.
 - Analog input capture as a substitute for X-USB ASIO.
 - P16 routing as a substitute for Monitor L/R absent a documented technical
@@ -125,8 +131,9 @@ The uncompressed payload rate at 48 kHz, 2 channels, and 24 bits per sample is
 
 ## Acceptance evidence
 
-Before calling the MVP functional, verify the source mapping on the physical
-console and driver, capture the correct audio pair, confirm automatic following
-of SOLO changes, and complete the applicable hardware, network, latency,
-stability, resource, and coexistence tests in `TEST_PLAN.md`. Record measured
-results and limitations; do not infer success from compilation alone.
+Before calling the MVP functional, verify ASIO input enumeration, let the user
+select and capture a stereo pair, confirm that pair changes are unavailable
+while streaming and work after stop/restart, and complete the applicable
+hardware, network, latency, stability, resource, and coexistence tests in
+`TEST_PLAN.md`. Record which selected pair carries the desired X32 signal and
+the test results; do not infer success from compilation alone.

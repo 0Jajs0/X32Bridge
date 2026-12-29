@@ -70,17 +70,18 @@ change this or any other existing Card Out assignment during verification.
    channels and supported formats. Record the exact driver name/version,
    channel labels/count, sample rate, sample type, and available buffer sizes.
    Do not assume ASIO indices equal X32 card-output indices.
-5. **Trace channels independently.** With an approved routing state and a
-   known, safe test signal already present in Monitor L/R, inspect every
-   candidate ASIO input using a meter or non-disruptive capture tool. Change
-   SOLO selection in Mixing Station and confirm which two inputs follow the
-   X32 Monitor L/R. Verify left/right order and that unrelated channels do not
-   masquerade as the source. Do not insert a test tone into a live PA or alter
-   gain/routing without operator authorization.
-6. **Cross-check silence and transitions.** Confirm the candidate pair is
-   quiet when the monitor signal is quiet and follows at least two different
-   SOLO selections. Check for clipping, unexpected level changes, and
-   unintended program/audio content.
+5. **Identify the intended pair.** With the existing routing unchanged and a
+   known, safe signal present in Monitor L/R, inspect the available ASIO inputs
+   using a meter or non-disruptive capture tool. Identify the two inputs that
+   carry the desired stereo signal and verify left/right order. Assign those
+   inputs in X32 Bridge; stop the stream before changing the selected pair.
+   Do not assume adjacent input indices form a stereo pair.
+6. **Cross-check the selection.** Confirm the selected pair carries the
+   intended signal, has the expected left/right order, and does not clip or
+   include unintended audio. The X32 Bridge pair remains fixed while playing;
+   any console changes to the signal are handled by the X32, not by pair
+   switching in the application. Do not insert a test tone into a live PA or
+   alter gain/routing without operator authorization.
 7. **Restore or approve routing.** Restore the saved routing unless the
    operator explicitly approves retaining the new configuration. Confirm that
    existing recording/playback and card users still work.
@@ -104,7 +105,7 @@ Record at minimum:
 | Monitor L/R Card Out source selection | Not yet verified |
 | Card channel numbers carrying Monitor L/R | Not yet verified |
 | ASIO input indices corresponding to those channels | Not yet verified |
-| Left/right order and observed SOLO-follow behavior | Not yet verified |
+| Left/right order of selected ASIO pair | Not yet verified |
 | Driver input count, formats, rates, and buffer sizes | Not yet verified |
 | Restoration / impact on existing USB routes | Not yet verified |
 

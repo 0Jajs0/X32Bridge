@@ -6,10 +6,11 @@ the local network to a separate Android application, **X32 Monitor**. The
 intended use is private headphone monitoring on a tablet while the musician or
 engineer continues to control the console with Mixing Station.
 
-X32 Bridge does not select channels, change console routing, or replace
-Mixing Station. It transmits the monitor signal the X32 has already selected.
-When the operator solos a different channel in Mixing Station, the X32's
-Monitor L/R changes and the tablet should follow automatically.
+X32 Bridge does not select X32 channels, detect SOLO, change console routing,
+or replace Mixing Station. The user chooses a stereo pair from the available
+X-USB ASIO inputs, then starts the stream. To choose another pair, stop the
+stream first. Mixing Station remains independent and may control what signal
+the console sends to the selected inputs.
 
 ## Hardware and network
 
@@ -21,8 +22,9 @@ Monitor L/R changes and the tablet should follow automatically.
 - Behringer X-USB ASIO driver installed on Windows.
 
 The first version is limited to one tablet and unicast UDP. Analog capture,
-multicast, multi-client support, P16 routing as a substitute for Monitor L/R,
-and a second channel-selection UI are out of scope.
+multicast, multi-client support, and P16 routing as a substitute for the
+selected X-USB inputs are out of scope. X32 Bridge selects ASIO inputs, not X32
+channels.
 
 ## Proposed architecture
 
@@ -34,9 +36,9 @@ packed 24-bit PCM over UDP. These are design directions, not measured or
 hardware-verified results.
 
 The supplied screenshot and user's clarification indicate `Aux out 1-6/Mon`
-is selected for Card Out 1-8. The exact Monitor L/R card-channel and ASIO
-input mapping remains **unverified**. Do not change console routing during
-verification. See
+is selected for Card Out 1-8. Which ASIO inputs carry the desired stereo signal
+remains **unverified** and is intended to be selected by the user. Do not
+change console routing during verification. See
 [AUDIO_ROUTING.md](docs/AUDIO_ROUTING.md).
 
 ## Status

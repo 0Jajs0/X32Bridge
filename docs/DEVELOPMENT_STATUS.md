@@ -28,6 +28,9 @@ source code exists yet.
   clarification that Out 1-8 selects `Aux out 1-6/Mon`; the other visible
   groups select their corresponding Local ranges. The exact card/ASIO channel
   mapping and audio behavior remain unverified.
+- Recorded the user-approved interaction: choose a stereo pair from the
+  enumerated ASIO inputs, start streaming, and stop before changing the pair.
+  X32 Bridge does not detect SOLO or select X32 channels.
 
 ## Confirmed versus unverified
 
@@ -46,8 +49,7 @@ tested on physical hardware.
 
 ### Unverified
 
-- Whether `Aux out 1-6/Mon` in the current Out 1-8 block places Monitor L/R on
-  the expected card channels and whether the pair follows SOLO changes.
+- Which ASIO input pair corresponds to the X32 signal the user wants to hear.
 - Whether Monitor L/R is on card channels 7-8.
 - Mapping from X-USB card outputs to ASIO input indices.
 - Driver channel count, supported formats, sample rate, and buffer sizes.
@@ -74,7 +76,8 @@ tested on physical hardware.
 ## Decisions and proposals
 
 - Keep X32 Bridge and X32 Monitor separate.
-- Use X-USB ASIO capture and the X32-selected Monitor L/R signal.
+- Use X-USB ASIO capture; let the user choose the stereo pair and stop before
+  changing it. The intended console routing remains `Aux out 1-6/Mon`.
 - Use a preallocated lock-free SPSC transfer buffer and a separate network
   worker; no network, logging, allocation, or blocking in the ASIO callback.
 - Evaluate 48 kHz stereo packed 24-bit PCM over unicast UDP, with protocol
@@ -87,8 +90,8 @@ tested on physical hardware.
 
 1. On the Windows PC, enumerate the X-USB ASIO device and verify which card
    output channels reach which ASIO inputs; do not modify console routing.
-2. With a safe Monitor L/R signal and operator approval, verify which inputs
-   follow the console Monitor L/R and left/right order as SOLO changes.
+2. With a safe test signal, identify the ASIO input pair that carries the
+   desired console signal and verify left/right order.
 3. Record driver/device capabilities and choose a tested Windows toolchain,
    CMake baseline, GUI/ASIO integration, and dependency/license approach.
 4. Review the proposed wire format with the future Android implementer and

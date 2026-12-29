@@ -9,11 +9,12 @@ read all of `docs/` and check `docs/DEVELOPMENT_STATUS.md`.
 - X32 Bridge is the Windows sender; X32 Monitor is a separate future Android
   receiver. Do not combine the applications or start Android implementation
   in the Windows project.
-- Mixing Station remains the console control surface. Do not add another
-  channel-selection interface or change the X32's routing from the application.
-- Capture the console's existing Monitor L/R signal through the X-USB ASIO
-  driver. Do not substitute analog capture or P16 routing without a documented,
-  technically justified decision.
+- Mixing Station remains the console control surface. The X32 Bridge user
+  selects an ASIO stereo input pair, starts the stream, and must stop before
+  changing pairs. Do not add X32 channel selection or SOLO detection, and do
+  not change the X32's routing from the application.
+- Capture the user-selected X-USB ASIO inputs. Do not substitute analog capture
+  or P16 routing without a documented, technically justified decision.
 - The MVP supports one Android receiver using unicast. Do not add multicast or
   multi-client behavior.
 - Never assume card channels 7-8 or any ASIO channel mapping until verified

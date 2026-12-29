@@ -3,30 +3,31 @@
 ## Design goals
 
 Separate low-latency capture from all potentially blocking work. Keep the audio
-engine independent of the proposed Qt 6 GUI. Only the X32's already-routed
-Monitor L/R signal is captured; the application does not choose channels or
-send control messages to the console.
+engine independent of the proposed Qt 6 GUI. The application captures a
+user-selected stereo pair from the ASIO inputs. It does not detect SOLO, choose
+X32 channels, or send control messages to the console.
 
 ```mermaid
 flowchart LR
-    X32["X32 Monitor L/R<br/>routing to verify"] --> USB["X-USB card"]
+    X32["X32 signal<br/>selected by console"] --> USB["X-USB card"]
     USB --> ASIO["Behringer ASIO driver"]
-    ASIO --> CB["ASIO callback<br/>copy only; bounded work"]
+    ASIO --> PICK["User-selected ASIO<br/>stereo input pair"]
+    PICK --> CB["ASIO callback<br/>copy only; bounded work"]
     CB --> RING["Preallocated lock-free<br/>SPSC audio ring"]
     RING --> NET["Network worker<br/>packetize / counters"]
     NET --> UDP["Unicast UDP over Ethernet"]
     UDP --> WIFI["Router / Wi-Fi"]
     WIFI --> RX["X32 Monitor<br/>jitter buffer / playback"]
-    GUI["Qt GUI (proposed)"] -. "settings / status" .-> CORE["Application core"]
+    GUI["Qt GUI (proposed)<br/>pair selection / start / stop"] -. "settings / status" .-> CORE["Application core"]
     CORE -. "configure / observe,<br/>never block callback" .-> ASIO
     CORE -.-> NET
 ```
 
 ## Components and planned responsibilities
 
-- `src/audio/`: ASIO device discovery/open/close, negotiated input format,
-  callback registration, capture lifecycle, and callback-to-ring transfer.
-  Select only the verified input pair.
+- `src/audio/`: ASIO device discovery/open/close, reporting available input
+  channels and formats, validation of the selected stereo pair, callback
+  registration, capture lifecycle, and callback-to-ring transfer.
 - `src/network/`: UDP socket setup, destination configuration, protocol
   serialization, sequence and sample counters, packet assembly, send errors,
   and network-thread lifecycle.
@@ -60,6 +61,13 @@ Callback code must not allocate, log to disk, perform network or GUI work,
 wait, acquire a mutex, or call APIs with unpredictable latency. Avoid conversion
 or packet construction in the callback; do that on the consumer thread.
 
+Input-pair selection is a setup choice, not a console channel-selection
+feature. The user can choose any valid pair exposed by the driver and assign
+the two distinct inputs to left and right. If the driver supplies stereo-pair
+labels, display them; otherwise identify channels by their driver-reported
+names/indices and let the user assign the pair. Do not assume that adjacent
+ASIO indices are a stereo pair.
+
 The precise ASIO sample representation and whether an input pair is planar or
 interleaved depend on the driver API and must be handled explicitly. The ring
 buffer and callback adapter must be designed around the actual ASIO callback
@@ -75,11 +83,13 @@ the condition and follow a documented bounded-overflow policy.
 
 ### GUI and application core
 
-The GUI configures the verified ASIO device/input pair and receiver address,
-starts/stops the stream, and presents status, levels, and error counters. It
-does not select a console channel, modify routing, or perform audio work.
-Communication with the engine must be asynchronous or use safe snapshots;
-GUI stalls must not block the callback.
+The GUI lets the user select an ASIO device and stereo input pair, configure
+the receiver address, start/stop the stream, and view status, levels, and error
+counters. The selected pair is immutable while capture is running. Disable the
+pair controls during streaming; after stop, a changed selection applies on the
+next start. The GUI does not select a console channel, detect SOLO, modify
+routing, or perform audio work. Communication with the engine must be
+asynchronous or use safe snapshots; GUI stalls must not block the callback.
 
 ## Buffering and overflow
 
@@ -125,9 +135,11 @@ measurements and diagnostics must not add blocking work to the callback.
 
 ## Lifecycle and failure handling
 
-Startup order should validate configuration and destination, open the chosen
-ASIO device and verified pair, allocate buffers, prepare the UDP worker, then
-start capture and transmission. Shutdown should stop capture first, drain or
+Startup order should validate configuration, selected input-pair indices, and
+destination; open the chosen ASIO device with that pair; allocate buffers;
+prepare the UDP worker; then start capture and transmission. Pair changes are
+accepted only after stopping the current stream; apply them on a subsequent
+ASIO device/capture reconfiguration. Shutdown should stop capture first, drain or
 discard bounded queued data by documented policy, stop the worker, close the
 socket, and release ASIO resources. Exact ordering must follow the driver API
 and be validated under repeated start/stop and failure tests.
