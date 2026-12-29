@@ -24,9 +24,10 @@ source code exists yet.
 - Implemented and unit-tested the portable SPSC ring and protocol codec.
 - Implemented a separate network worker and cross-platform UDP sender.
 - Added a CMake application target and explicit unavailable-ASIO capture state.
-- Inspected the supplied Card Outs screenshot: Out 1-8 currently selects
-  `AuxIn 1-6/TB`; the other visible groups select their corresponding Local
-  ranges. This does not establish Monitor L/R mapping.
+- Inspected the supplied Card Outs screenshot and recorded the user's
+  clarification that Out 1-8 selects `Aux out 1-6/Mon`; the other visible
+  groups select their corresponding Local ranges. The exact card/ASIO channel
+  mapping and audio behavior remain unverified.
 
 ## Confirmed versus unverified
 
@@ -45,9 +46,8 @@ tested on physical hardware.
 
 ### Unverified
 
-- Whether changing the current Out 1-8 `AuxIn 1-6/TB` source would affect
-  Talkback, recording, playback, or another existing card user.
-- Exact X32 Card Out assignment and whether `Aux 1-6/Mon` is the correct source.
+- Whether `Aux out 1-6/Mon` in the current Out 1-8 block places Monitor L/R on
+  the expected card channels and whether the pair follows SOLO changes.
 - Whether Monitor L/R is on card channels 7-8.
 - Mapping from X-USB card outputs to ASIO input indices.
 - Driver channel count, supported formats, sample rate, and buffer sizes.
@@ -85,11 +85,10 @@ tested on physical hardware.
 
 ## Next steps
 
-1. On the real console, inventory the current Card Out consumers and confirm
-   with the operator whether Out 1-8 may be changed temporarily; do not modify
-   it until the impact and restore plan are known.
-2. On the Windows PC, enumerate the X-USB ASIO device and verify the precise
-   Monitor L/R-to-card-to-ASIO mapping without disturbing existing uses.
+1. On the Windows PC, enumerate the X-USB ASIO device and verify which card
+   output channels reach which ASIO inputs; do not modify console routing.
+2. With a safe Monitor L/R signal and operator approval, verify which inputs
+   follow the console Monitor L/R and left/right order as SOLO changes.
 3. Record driver/device capabilities and choose a tested Windows toolchain,
    CMake baseline, GUI/ASIO integration, and dependency/license approach.
 4. Review the proposed wire format with the future Android implementer and

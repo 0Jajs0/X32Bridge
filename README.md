@@ -33,9 +33,10 @@ from the real-time audio path. Initial audio evaluation is stereo 48 kHz,
 packed 24-bit PCM over UDP. These are design directions, not measured or
 hardware-verified results.
 
-The X32 card output mapping is **not verified**. "Routing → Card Out → Aux
-1-6/Mon" and Monitor L/R on card channels 7-8 are only candidates. Do not
-change console routing until its existing use has been checked. See
+The supplied screenshot and user's clarification indicate `Aux out 1-6/Mon`
+is selected for Card Out 1-8. The exact Monitor L/R card-channel and ASIO
+input mapping remains **unverified**. Do not change console routing during
+verification. See
 [AUDIO_ROUTING.md](docs/AUDIO_ROUTING.md).
 
 ## Status

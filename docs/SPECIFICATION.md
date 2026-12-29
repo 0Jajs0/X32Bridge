@@ -112,8 +112,9 @@ The uncompressed payload rate at 48 kHz, 2 channels, and 24 bits per sample is
   confirmed on the actual Windows PC.
 - Card Out can be assigned to expose Monitor L/R without disturbing existing
   USB users, recordings, or routing. This has not been confirmed.
-- The current routing candidate is `Routing → Card Out → Aux 1-6/Mon`; Monitor
-  L/R on card channels 7-8 is an unverified expectation, not a requirement.
+- The supplied screenshot and user's clarification indicate `Aux out 1-6/Mon`
+  is selected for Card Out 1-8. Which card channels in that block carry Monitor
+  L/R, and their ASIO input mapping, remain unverified.
 - Windows audio device format, ASIO sample-type support, and supported buffer
   sizes depend on installed driver and hardware.
 - UDP provides no retransmission or delivery guarantee. The receiver must
