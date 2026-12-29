@@ -9,6 +9,8 @@ All notable project milestones are recorded here.
   unavailable-ASIO hardware abstraction.
 - Added focused ring-buffer and protocol unit tests.
 - Added a minimal command-line entry point that reports ASIO backend status.
+- Recorded the supplied X32 Card Outs screenshot: Out 1-8 is set to
+  `AuxIn 1-6/TB`; this is not evidence of Monitor L/R mapping.
 
 - Established the initial X32 Bridge specification, architecture, routing
   verification procedure, UDP protocol proposal, Windows build notes, test

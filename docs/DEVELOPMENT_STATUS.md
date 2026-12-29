@@ -24,6 +24,9 @@ source code exists yet.
 - Implemented and unit-tested the portable SPSC ring and protocol codec.
 - Implemented a separate network worker and cross-platform UDP sender.
 - Added a CMake application target and explicit unavailable-ASIO capture state.
+- Inspected the supplied Card Outs screenshot: Out 1-8 currently selects
+  `AuxIn 1-6/TB`; the other visible groups select their corresponding Local
+  ranges. This does not establish Monitor L/R mapping.
 
 ## Confirmed versus unverified
 
@@ -42,6 +45,8 @@ tested on physical hardware.
 
 ### Unverified
 
+- Whether changing the current Out 1-8 `AuxIn 1-6/TB` source would affect
+  Talkback, recording, playback, or another existing card user.
 - Exact X32 Card Out assignment and whether `Aux 1-6/Mon` is the correct source.
 - Whether Monitor L/R is on card channels 7-8.
 - Mapping from X-USB card outputs to ASIO input indices.
@@ -80,16 +85,18 @@ tested on physical hardware.
 
 ## Next steps
 
-1. On the real console, inventory and save current Card Out routing and its
-   consumers; verify a safe test window with the operator.
+1. On the real console, inventory the current Card Out consumers and confirm
+   with the operator whether Out 1-8 may be changed temporarily; do not modify
+   it until the impact and restore plan are known.
 2. On the Windows PC, enumerate the X-USB ASIO device and verify the precise
    Monitor L/R-to-card-to-ASIO mapping without disturbing existing uses.
 3. Record driver/device capabilities and choose a tested Windows toolchain,
    CMake baseline, GUI/ASIO integration, and dependency/license approach.
 4. Review the proposed wire format with the future Android implementer and
    freeze a version 1 test vector before either implementation begins.
-5. Only after architecture and routing review, begin the Windows prototype,
-   update this status file as work progresses, then run the hardware test plan.
+5. After the routing and architecture review, add the native Windows ASIO
+   backend, update this status file as work progresses, and run the hardware
+   test plan.
 
 ## Android receiver (future, not started)
 

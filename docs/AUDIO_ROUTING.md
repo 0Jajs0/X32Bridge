@@ -15,6 +15,20 @@ uses have been reviewed with the operator.
 
 ## Facts versus assumptions
 
+### Partial evidence from supplied screenshot (2026-12-29)
+
+- The screenshot shows the `Card Outs` page with all four output groups.
+- In `Out 1-8`, the selected green source is `AuxIn 1-6/TB`.
+- In `Out 9-16`, the selected source is `Local 9-16`.
+- In `Out 17-24`, the selected source is `Local 17-24`.
+- In `Out 25-32`, the selected source is `Local 25-32`.
+
+This confirms only the visible screen state in the supplied image. It does not
+show `Aux out 1-6/Mon` selected and does not verify which card channels carry
+Monitor L/R or how X-USB ASIO channel numbering corresponds to card outputs.
+The existing `Out 1-8` selection must not be changed for X32 Bridge without
+operator approval, a review of its current consumers, and a restore plan.
+
 ### Supplied setup facts (not independently hardware-tested)
 
 - The console is a Behringer X32 with an X-USB expansion card.
@@ -82,7 +96,9 @@ Record at minimum:
 | X32 model/firmware and X-USB identification | Not yet recorded |
 | Windows X-USB ASIO driver name/version | Not yet recorded |
 | X32 sample rate and clock state | Not yet recorded |
-| Existing Card Out assignments and consumers | Not yet recorded |
+| Visible Out 1-8 source before testing | AuxIn 1-6/TB — supplied screenshot |
+| Other visible Card Out source groups | Out 9-16: Local 9-16; Out 17-24: Local 17-24; Out 25-32: Local 25-32 — supplied screenshot |
+| Existing Card Out consumers / effect of changes | Not yet recorded |
 | Monitor L/R Card Out source selection | Not yet verified |
 | Card channel numbers carrying Monitor L/R | Not yet verified |
 | ASIO input indices corresponding to those channels | Not yet verified |
